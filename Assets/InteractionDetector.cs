@@ -29,10 +29,8 @@ public class InteractionDetector : MonoBehaviour
 
     public void Interact(InputAction.CallbackContext context)
     {
-        Debug.Log("Interaction input detected");
         if (context.performed)
         {
-            Debug.Log("Attempting to interact", interactableInRange as Object);
             interactableInRange?.Interact();
         }
     }

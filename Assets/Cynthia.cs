@@ -6,21 +6,18 @@ using UnityEngine.InputSystem;
 public class Cynthia : MonoBehaviour, IIteractable
 {
 
-    private bool playerInRange;
     [Header("Ink JSON")]
     [SerializeField] private TextAsset inkJSONAsset;
-    private bool isDialogueActive;
+    private DialogueManager dialogueManager;
 
     void Awake()
     {
-        playerInRange = false;
-        isDialogueActive = true;
     }
 
 
     void Start()
     {
-
+        dialogueManager = DialogueManager.GetInstance();
     }
 
     void Update()
@@ -30,11 +27,11 @@ public class Cynthia : MonoBehaviour, IIteractable
 
     public void Interact()
     {
-        Debug.Log("Interacting with Cynthia");
+        dialogueManager.EnterDialogueMode(inkJSONAsset);
     }
 
     public bool CanInteract()
     {
-        return isDialogueActive;
+        return true;
     }
 }
